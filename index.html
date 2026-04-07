@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Nine Café - Artisan Coffee & Delights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-brown: #6F4E37;
+  --secondary-brown: #8B6F47;
+  --accent-cream: #F5E6D3;
+  --accent-orange: #D2691E;
+  --dark-brown: #3E2723;
+  --light-cream: #FFF8DC;
+  --text-dark: #2C1810;
+  --text-light: #F5F5F5;
+  --success-green: #6B8E23;
+  --spacing-unit: 8px;
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--light-cream);
+  color: var(--text-dark);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 calc(var(--spacing-unit) * 3);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', Georgia, serif;
+  line-height: 1.2;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--spacing-unit) * 2) 0;
+  gap: calc(var(--spacing-unit) * 3);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.logo h1 {
+  font-size: 1.75rem;
+  color: var(--primary-brown);
+  margin: 0;
+  font-weight: 700;
+}
+
+.logo .tagline {
+  font-size: 0.75rem;
+  color: var(--secondary-brown);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: calc(var(--spacing-unit) * 4);
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-orange);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-orange);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: var(--accent-cream);
+  border-radius: calc(var(--spacing-unit) * 3);
+  padding: calc(var(--spacing-unit) * 1) calc(var(--spacing-unit) * 2);
+  gap: calc(var(--spacing-unit) * 1);
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  width: 180px;
+  color: var(--text-dark);
+}
+
+.search-bar input::placeholder {
+  color: var(--secondary-brown);
+}
+
+.search-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--primary-brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: color 0.3s ease;
+}
+
+.search-btn:hover {
+  color: var(--accent-orange);
+}
+
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: calc(var(--spacing-unit) * 1);
+}
+
+.mobile-menu-toggle span {
+  width: 25px;
+  height: 3px;
+  background: var(--primary-brown);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+              url('images/mycoffee.jpg') center/cover;
+  background-attachment: fixed;
+  color: var(--text-light);
+  text-align: center;
+  margin-top: calc(var(--spacing-unit) * 10);
+}
+
+.hero-content {
+  max-width: 800px;
+  padding: calc(var(--spacing-unit) * 4);
+  animation: fadeInUp 1s ease;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.75rem;
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: var(--accent-cream);
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: calc(var(--spacing-unit) * 4);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: calc(var(--spacing-unit) * 2);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: calc(var(--spacing-unit) * 2) calc(var(--spacing-unit) * 4);
+  border-radius: calc(var(--spacing-unit) * 1);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background: var(--accent-orange);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--primary-brown);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border-color: white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: var(--primary-brown);
+}
+
+.features {
+  padding: calc(var(--spacing-unit) * 10) 0;
+  background: white;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: calc(var(--spacing-unit) * 4);
+}
+
+.feature-card {
+  text-align: center;
+  padding: calc(var(--spacing-unit) * 4);
+  border-radius: calc(var(--spacing-unit) * 2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(111, 78, 55, 0.15);
+}
+
+.feature-icon {
+  font-size: 4rem;
+  margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  color: var(--primary-brown);
+}
+
+.feature-card p {
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.about {
+  padding: calc(var(--spacing-unit) * 10) 0;
+  background: var(--accent-cream);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing-unit) * 8);
+  align-items: center;
+}
+
+.about-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: calc(var(--spacing-unit) * 2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.section-title {
+  font-size: 3rem;
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  color: var(--primary-brown);
+}
+
+.section-subtitle {
+  font-size: 1.2rem;
+  color: var(--secondary-brown);
+  text-align: center;
+  margin-bottom: calc(var(--spacing-unit) * 6);
+  font-style: italic;
+}
+
+.about-text p {
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--spacing-unit) * 3);
+  margin-top: calc(var(--spacing-unit) * 4);
+}
+
+.stat {
+  text-align: center;
+  padding: calc(var(--spacing-unit) * 2);
+}
+
+.stat h3 {
+  font-size: 2rem;
+  color: var(--accent-orange);
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.stat p {
+  font-size: 0.95rem;
+  color: var(--secondary-brown);
+  margin: 0;
+}
+
+.menu {
+  padding: calc(var(--spacing-unit) * 10) 0;
+  background: white;
+}
+
+.menu .section-title {
+  text-align: center;
+}
+
+.menu-categories {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--spacing-unit) * 2);
+  flex-wrap: wrap;
+  margin-bottom: calc(var(--spacing-unit) * 6);
+}
+
+.category-btn {
+  padding: calc(var(--spacing-unit) * 1.5) calc(var(--spacing-unit) * 3);
+  border: 2px solid var(--primary-brown);
+  background: transparent;
+  color: var(--primary-brown);
+  border-radius: calc(var(--spacing-unit) * 3);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+  background: var(--primary-brown);
+  color: white;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: calc(var(--spacing-unit) * 4);
+}
+
+.menu-item {
+  background: white;
+  border-radius: calc(var(--spacing-unit) * 2);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.menu-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.menu-item-content {
+  padding: calc(var(--spacing-unit) * 3);
+}
+
+.menu-item h3 {
+  font-size: 1.3rem;
+  margin-bottom: calc(var(--spacing-unit) * 1);
+  color: var(--primary-brown);
+}
+
+.menu-item p {
+  color: var(--text-dark);
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.menu-item .price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  font-family: 'Playfair Display', serif;
+}
+
+.testimonials {
+  padding: calc(var(--spacing-unit) * 10) 0;
+  background: var(--accent-cream);
+}
+
+.testimonials .section-title {
+  text-align: center;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: calc(var(--spacing-unit) * 4);
+}
+
+.testimonial-card {
+  background: white;
+  padding: calc(var(--spacing-unit) * 4);
+  border-radius: calc(var(--spacing-unit) * 2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+}
+
+.stars {
+  color: var(--accent-orange);
+  font-size: 1.2rem;
+  margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.testimonial-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  color: var(--text-dark);
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+.testimonial-author img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author h4 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+  color: var(--primary-brown);
+}
+
+.testimonial-author p {
+  font-size: 0.85rem;
+  color: var(--secondary-brown);
+  margin: 0;
+}
+
+.services {
+  padding: calc(var(--spacing-unit) * 10) 0;
+  background: white;
+}
+
+.services .section-title {
+  text-align: center;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: calc(var(--spacing-unit) * 4);
+}
+
+.service-card {
+  background: white;
+  border-radius: calc(var(--spacing-unit) * 2);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.service-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  margin: calc(var(--spacing-unit) * 3) calc(var(--spacing-unit) * 3) calc(var(--spacing-unit) * 2);
+  color: var(--primary-brown);
+}
+
+.service-card p {
+  padding: 0 calc(var(--spacing-unit) * 3) calc(var(--spacing-unit) * 3);
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+.contact {
+  padding: calc(var(--spacing-unit) * 10) 0;
+  background: var(--accent-cream);
+}
+
+.contact .section-title {
+  text-align: center;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(var(--spacing-unit) * 8);
+  margin-top: calc(var(--spacing-unit) * 6);
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-unit) * 4);
+}
+
+.contact-item h3 {
+  font-size: 1.3rem;
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  color: var(--primary-brown);
+}
+
+.contact-item p {
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.contact-form {
+  background: white;
+  padding: calc(var(--spacing-unit) * 4);
+  border-radius: calc(var(--spacing-unit) * 2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form h3 {
+  font-size: 1.5rem;
+  margin-bottom: calc(var(--spacing-unit) * 3);
+  color: var(--primary-brown);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: calc(var(--spacing-unit) * 2);
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  border: 2px solid var(--accent-cream);
+  border-radius: calc(var(--spacing-unit) * 1);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.footer {
+  background: var(--dark-brown);
+  color: var(--text-light);
+  padding: calc(var(--spacing-unit) * 8) 0 calc(var(--spacing-unit) * 4);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: calc(var(--spacing-unit) * 6);
+  margin-bottom: calc(var(--spacing-unit) * 6);
+}
+
+.footer-section h3,
+.footer-section h4 {
+  margin-bottom: calc(var(--spacing-unit) * 2);
+  color: var(--accent-cream);
+}
+
+.footer-section p {
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section ul li {
+  margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.footer-section ul li a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+  color: var(--accent-orange);
+}
+
+.social-links {
+  display: flex;
+  gap: calc(var(--spacing-unit) * 2);
+}
+
+.social-links a {
+  color: var(--text-light);
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links a:hover {
+  color: var(--accent-orange);
+  transform: translateY(-4px);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: calc(var(--spacing-unit) * 4);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 968px) {
+  .nav {
+    position: fixed;
+    top: 80px;
+    left: -100%;
+    width: 100%;
+    background: white;
+    padding: calc(var(--spacing-unit) * 4);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease;
+  }
+
+  .nav.active {
+    left: 0;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    gap: calc(var(--spacing-unit) * 3);
+  }
+
+  .search-bar {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+  }
+
+  .about-content,
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .features-grid,
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.menu-item.hidden {
+  display: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: calc(var(--spacing-unit) * 10);
+}
+
+/* SMOOTH FILTER ANIMATION */
+.menu-item {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.4s ease;
+}
+
+.menu-item.hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  position: absolute;
+}
+
+/* CATEGORY BUTTON IMPROVEMENT */
+.category-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.category-btn::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 100%;
+  background: rgba(210, 105, 30, 0.2);
+  left: 0;
+  top: 0;
+  transition: 0.3s;
+}
+
+.category-btn:hover::after {
+  width: 100%;
+}
+
+/* SEARCH FOCUS EFFECT */
+.search-bar:focus-within {
+  box-shadow: 0 0 0 2px var(--accent-orange);
+}
+
+.cart-icon {
+  background: var(--accent-orange);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.cart-icon:hover {
+  background: var(--primary-brown);
+}
+
+/* ADD TO CART BUTTON */
+.add-cart {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  border: none;
+  background: var(--primary-brown);
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-cart:hover {
+  background: var(--accent-orange);
+}
+    
+  </style>
+  
+  
+  <body>
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="cart-icon" id="cartIcon">
+  🛒 <span id="cartCount">0</span>
+</div>
+          <div class="logo">
+            <h1>Cloud Nine Café</h1>
+            <span class="tagline">Kulto ng Cafe</span>
+          </div>
+
+          <nav class="nav" id="nav">
+            <ul class="nav-list">
+              <li><a href="#home" class="nav-link active">Home</a></li>
+              <li><a href="#about" class="nav-link">About</a></li>
+              <li><a href="#menu" class="nav-link">Menu</a></li>
+              <li><a href="#services" class="nav-link">Services</a></li>
+              <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+          </nav>
+
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search menu..." />
+            <button class="search-btn" id="searchBtn">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 17C13.4183 17 17 13.4183 17 9C17 4.58172 13.4183 1 9 1C4.58172 1 1 4.58172 1 9C1 13.4183 4.58172 17 9 17Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M19 19L14.65 14.65" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <button class="mobile-menu-toggle" id="mobileMenuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h2 class="hero-title">Welcome to Cloud Nine Café</h2>
+          <p class="hero-subtitle">Where Every Cup Tells a Story</p>
+          <p class="hero-description">Experience the finest coffee of Cloud Nine Café, freshly baked pastries, and a cozy atmosphere that feels mapapauwi ka sa sarap. We source our coffee to his farm called the Cloud Nine Café Farm located in the Aliaga.</p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">View Menu</a>
+            <a href="#contact" class="btn btn-secondary">Visit Us</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <div class="container">
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">☕</div>
+              <h3>Premium Coffee</h3>
+              <p>Ethically sourced beans from the world's finest coffee regions, roasted to perfection</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🥐</div>
+              <h3>Fresh Pastries</h3>
+              <p>Baked daily with love, our pastries are made from scratch using quality ingredients</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🌿</div>
+              <h3>Cozy Ambiance</h3>
+              <p>A welcoming space designed for relaxation, work, or catching up with friends</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <h3>Fast Service</h3>
+              <p>Expert baristas who craft your perfect cup quickly without compromising quality</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <div class="container">
+          <div class="about-content">
+            <div class="about-image">
+              <img src="https://images.pexels.com/photos/2467287/pexels-photo-2467287.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cafe interior" />
+            </div>
+            <div class="about-text">
+              <h2 class="section-title">Our Story</h2>
+              <p>A little corner where coffee meets comfort and every sip feels like happiness. <br><br>
+From cozy mornings to late-night conversations, Cloud Nine Café is your escape from the busy world — a place to relax, smile, and feel at home.
+Come visit, unwind, and experience the feeling of being on cloud nine. 🤍<br><br>
+#𝑪𝒍𝒐𝒖𝒅𝑵𝒊𝒏𝒆𝑪𝒂𝒇𝒆 #𝑪𝒐𝒇𝒇𝒆𝒆𝑻𝒊𝒎𝒆 #𝑪𝒂𝒇𝒆𝑽𝒊𝒃𝒆𝒔 #𝑺𝒕𝒂𝒚𝑪𝒐𝒛𝒚 #𝑶𝒏𝑪𝒍𝒐𝒖𝒅𝑵𝒊𝒏𝒆</p>
+              <div class="about-stats">
+                <div class="stat">
+                  <h3>Wala pa.</h3>
+                  <p>Daily Customers</p>
+                </div>
+                <div class="stat">
+                  <h3>15+</h3>
+                  <p>Coffee Varieties</p>
+                </div>
+                <div class="stat">
+                  <h3>100%</h3>
+                  <p>Fresh Daily</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="menu">
+        <div class="container">
+          <h2 class="section-title">Our Menu</h2>
+          <p class="section-subtitle">Crafted with passion, served with love</p>
+
+          <div class="menu-categories">
+            <button class="category-btn active" data-category="all">All</button>
+            <button class="category-btn" data-category="coffee">Coffee</button>
+            <button class="category-btn" data-category="specialty">Specialty Drinks</button>
+            <button class="category-btn" data-category="pastries">Pastries</button>
+            <button class="category-btn" data-category="food">Food</button>
+          </div>
+
+          <div class="menu-grid" id="menuGrid">
+            <div class="menu-item" data-category="coffee">
+              <img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Espresso" />
+              <div class="menu-item-content">
+                <h3>Espresso</h3>
+                <p>Rich, bold shot of pure coffee perfection</p>
+                <span class="price">₱3.50</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="coffee">
+              <img src="https://images.pexels.com/photos/4226894/pexels-photo-4226894.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cappuccino" />
+              <div class="menu-item-content">
+                
+                <h3>Cappuccino</h3>
+                <p>Espresso with steamed milk and foam</p>
+                <span class="price">₱4.50</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="coffee">
+              <img src="https://images.pexels.com/photos/3568372/pexels-photo-3568372.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Latte" />
+              <div class="menu-item-content">
+                <h3>Caffe Latte</h3>
+                <p>Smooth espresso with steamed milk</p>
+                <span class="price">₱4.75</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="specialty">
+              <img src="https://images.pexels.com/photos/2116094/pexels-photo-2116094.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Caramel Macchiato" />
+              <div class="menu-item-content">
+                <h3>Caramel Macchiato</h3>
+                <p>Espresso, vanilla, steamed milk, caramel drizzle</p>
+                <span class="price">₱5.50</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="specialty">
+              <img src="https://images.pexels.com/photos/4226881/pexels-photo-4226881.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Mocha" />
+              <div class="menu-item-content">
+                <h3>Mocha</h3>
+                <p>Rich chocolate with espresso and steamed milk</p>
+                <span class="price">₱5.25</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="specialty">
+              <img src="https://images.pexels.com/photos/1833399/pexels-photo-1833399.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Matcha Latte" />
+              <div class="menu-item-content">
+                <h3>Matcha Latte</h3>
+                <p>Premium matcha green tea with steamed milk</p>
+                <span class="price">$5.00</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="pastries">
+              <img src="https://images.pexels.com/photos/2135677/pexels-photo-2135677.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Croissant" />
+              <div class="menu-item-content">
+                <h3>Butter Croissant</h3>
+                <p>Flaky, buttery French pastry</p>
+                <span class="price">$3.50</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="pastries">
+              <img src="https://images.pexels.com/photos/7937496/pexels-photo-7937496.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Muffin" />
+              <div class="menu-item-content">
+                <h3>Blueberry Muffin</h3>
+                <p>Freshly baked with real blueberries</p>
+                <span class="price">$3.75</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="food">
+              <img src="https://images.pexels.com/photos/1580466/pexels-photo-1580466.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sandwich" />
+              <div class="menu-item-content">
+                <h3>Club Sandwich</h3>
+                <p>Turkey, bacon, lettuce, tomato on toasted bread</p>
+                <span class="price">$8.50</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="food">
+              <img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Salad" />
+              <div class="menu-item-content">
+                <h3>Caesar Salad</h3>
+                <p>Fresh romaine, parmesan, croutons, caesar dressing</p>
+                <span class="price">$7.50</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="pastries">
+              <img src="https://images.pexels.com/photos/4109998/pexels-photo-4109998.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cheesecake" />
+              <div class="menu-item-content">
+                <h3>New York Cheesecake</h3>
+                <p>Creamy classic with graham cracker crust</p>
+                <span class="price">$6.00</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+            <div class="menu-item" data-category="coffee">
+              <img src="https://images.pexels.com/photos/4099238/pexels-photo-4099238.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Cold Brew" />
+              <div class="menu-item-content">
+                <h3>Cold Brew</h3>
+                <p>Smooth, refreshing cold-steeped coffee</p>
+                <span class="price">$4.25</span>
+                <button class="add-cart">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="testimonials">
+        <div class="container">
+          <h2 class="section-title">What Our Customers Say</h2>
+          <div class="testimonials-grid">
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">"The best coffee in town! The baristas are incredibly skilled and the atmosphere is perfect for getting work done or meeting friends."</p>
+              <div class="testimonial-author">
+                <img src="https://scontent.fmnl9-5.fna.fbcdn.net/v/t39.30808-6/595847433_1944914949736413_1807911878444089145_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeFfXsaPak1tXWRAfyIDUjrQ8pWwWe5pEWLylbBZ7mkRYgFuzPozNxfzMgzQLxD8g1wVbW9KHbm8H-oWpzxOERH3&_nc_ohc=IrwXz1CiPXMQ7kNvwHt1rgF&_nc_oc=AdrYVf713GSPmf6jzFLmlDn-KgbPuQddd3WCFZA_DJpo4maODYO3In_WL4IrGW0ScLQ&_nc_zt=23&_nc_ht=scontent.fmnl9-5.fna&_nc_gid=8OKO7TDUQwZ57jEiD2HZfw&_nc_ss=7a3a8&oh=00_Af1fdjCDPf-ge6it1fEY1JRPD6nyF81OY3e_rHyta3QyyQ&oe=69D9FE1B" alt="Micco." />
+                <div>
+                  <h4>Micco.</h4>
+                  <p>Regular Customer</p>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">"I come here every morning for my latte. The consistency is amazing and the pastries are always fresh. It's become my favorite spot!"</p>
+              <div class="testimonial-author">
+                <img src="https://scontent.fmnl9-6.fna.fbcdn.net/v/t39.30808-1/493230081_1355298855591185_8695195425563971624_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=103&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeGShNB1fFl2g5U8GpmINZ-ri0bZjVwehwKLRtmNXB6HAgN3B_GGWzVJj9iPBmjVW-MTMd-eZwvZgtq8B2aGdAJy&_nc_ohc=P5irpJR1muMQ7kNvwHx3hS8&_nc_oc=Adpcgci2dz-VxrSOvjRmUkDQ1ib0yhW-SldzwRMrLSvX6Z1i2LznVCFheodegbCfB28&_nc_zt=24&_nc_ht=scontent.fmnl9-6.fna&_nc_gid=Eb-3Jx-ntTg7g7kfqD3NFg&_nc_ss=7a3a8&oh=00_Af1mlX5Oe28odYPhfZsZdAmpIS8wIh2mkc84iveFkcKT3Q&oe=69DA093A" alt="Jolo." />
+                <div>
+                  <h4>Jolo.</h4>
+                  <p>Coffee Enthusiast</p>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="stars">★★★★★</div>
+              <p class="testimonial-text">"A hidden gem! The quality of their coffee rivals any specialty shop, and the service is always friendly. Highly recommend the caramel macchiato."</p>
+              <div class="testimonial-author">
+                <img src="https://scontent.fmnl9-3.fna.fbcdn.net/v/t39.30808-6/651825670_1318308410345044_763895398690205387_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=1d70fc&_nc_eui2=AeFcLnWIFn9l7IHwjvH6oznIAkYWKHvQ6f0CRhYoe9Dp_fGVSZijVPGZgfJZzbl_o21sZP1HXWHhRNOoKH-ZZCX-&_nc_ohc=9lieabbG8MQQ7kNvwG1FmlC&_nc_oc=Ado3XNLF78DoQGmSplnYYBDI5hntBYHlotr8kQ4PamtT7JDVoyBcZap3k6_V83ReOrY&_nc_zt=23&_nc_ht=scontent.fmnl9-3.fna&_nc_gid=MUmPEz-roOLDQe8GjtX1bw&_nc_ss=7a3a8&oh=00_Af0latZc3A5bMBlE27fM1xtQaKTP_6FoUpQktjr2CR7TnA&oe=69D9FD31" alt="Justine S." />
+                <div>
+                  <h4>Justine S.</h4>
+                  <p>Food Blogger</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="services">
+        <div class="container">
+          <h2 class="section-title">Our Services</h2>
+          <p class="section-subtitle">More than just great coffee</p>
+          <div class="services-grid">
+            <div class="service-card">
+              <img src="https://images.pexels.com/photos/1233320/pexels-photo-1233320.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dine-in" />
+              <h3>Dine-In Experience</h3>
+              <p>Enjoy your favorites in our cozy, beautifully designed space with comfortable seating and free WiFi.</p>
+            </div>
+            <div class="service-card">
+              <img src="https://images.pexels.com/photos/4393021/pexels-photo-4393021.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Takeaway" />
+              <h3>Quick Takeaway</h3>
+              <p>On the go? Order ahead and pick up your perfectly crafted drinks and treats.</p>
+            </div>
+            <div class="service-card">
+              <img src="https://images.pexels.com/photos/3184183/pexels-photo-3184183.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Catering" />
+              <h3>Event Catering</h3>
+              <p>Let us bring our coffee bar to your events, meetings, or celebrations.</p>
+            </div>
+            <div class="service-card">
+              <img src="https://images.pexels.com/photos/4350057/pexels-photo-4350057.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Coffee Beans" />
+              <h3>Coffee Beans</h3>
+              <p>Take home our premium roasted beans and brew cafe-quality coffee at home.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <div class="container">
+          <h2 class="section-title">Visit Us</h2>
+          <div class="contact-content">
+            <div class="contact-info">
+              <div class="contact-item">
+                <h3>📍 Location</h3>
+                <p>Sa bahay nila kian<br>Pwesto ng mga kulto<br>Cabanatuan City, Nueva Ecija, Philippines</p>
+              </div>
+              <div class="contact-item">
+                <h3>⏰ Hours</h3>
+                <p>Monday - Friday: 7:00 AM - 8:00 PM<br>Saturday - Sunday: 8:00 AM - 9:00 PM</p>
+              </div>
+              <div class="contact-item">
+                <h3>📞 Contact</h3>
+                <p>Phone: 0922 - tutunog tunog<br>Email: hello@cloudninecafé.com</p>
+              </div>
+            </div>
+            <div class="contact-form">
+              <h3>Send Us a Message</h3>
+              <form id="contactForm">
+                <input type="text" placeholder="Your Name" required />
+                <input type="email" placeholder="Your Email" required />
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Cloud Nine Café</h3>
+            <p>Crafting moments of bliss, one cup at a time.</p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#menu">Menu</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+              <a href="#" aria-label="Twitter">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="footer-section">
+            <h4>Contact Info</h4>
+            <p>📍 Cabanatuan City, Nueva Ecija, Philippines</p>
+            <p>📞 09303603996</p>
+            <p>✉️ hello@cloudninecafé.com</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Cloud Nine Café. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
